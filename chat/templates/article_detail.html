@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} | Blog Room{% endblock %}
+{% block content %}
+<a href="{% url 'blog' %}" class="text-decoration-none">← Все статьи</a>
+<article class="card article-card p-4 mt-3">
+  <h1>{{ article.title }}</h1>
+  <p class="text-muted">{{ article.author.username }} · {{ article.publication_date|date:"d.m.Y" }}</p>
+  <div class="article-text">{{ article.text|linebreaks }}</div>
+  {% if user == article.author %}<div class="d-flex gap-2"><a class="btn btn-outline-secondary" href="{% url 'article_edit' article.pk %}">Редактировать</a><a class="btn btn-outline-danger" href="{% url 'article_delete' article.pk %}">Удалить</a></div>{% endif %}
+</article>
+{% endblock %}
